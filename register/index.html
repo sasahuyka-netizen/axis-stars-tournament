@@ -23,23 +23,41 @@
     @keyframes volumeGlow{from{background-position:0% 10%,100% 30%,48% 100%,90% 70%;transform:translate3d(-1%,0,0) scale(1)}to{background-position:30% 0%,65% 55%,55% 78%,20% 38%;transform:translate3d(1%,1%,0) scale(1.08)}}
     @keyframes floorDrift{from{background-position:0 0,0 0}to{background-position:120px 90px,-120px -90px}}
     @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+    header .brand{gap:11px;font-size:15px;letter-spacing:.12em}.brand-name span{color:var(--lime)}
+    .brand-mark{clip-path:none;border-radius:11px!important;transform:rotate(-5deg);box-shadow:0 5px 18px #aef34635;transition:transform .3s,box-shadow .3s}.brand:hover .brand-mark{transform:rotate(12deg) scale(1.07);box-shadow:0 0 28px #bdf45170}
+    .back{padding:8px 11px;border:1px solid transparent;border-radius:9px;transition:color .2s,border-color .2s,background .2s}.back:hover{border-color:#bdf45135;background:#bdf4510c}
+    .layout{perspective:1200px}.intro{animation:introRise .75s cubic-bezier(.2,.75,.2,1) both}.form-panel{transform-style:preserve-3d;transition:transform .35s ease,border-color .3s,box-shadow .35s}.form-panel:hover{border-color:#bdf45148;box-shadow:0 36px 92px #0009,0 0 45px #bdf4510c}
+    .event-chip{transition:transform .25s,border-color .25s,background .25s}.event-chip:hover{transform:translateY(-2px);border-color:#bdf45155;background:#bdf4510b}.event-chip i{animation:livePulse 2s ease-in-out infinite}
+    .field input,.field select{transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}.field input:focus,.field select:focus{transform:translateY(-1px);background:#0d150f}
+    .mode-field{padding:0;border:0;margin:0;min-width:0}.mode-field legend{margin:0 0 8px;color:#e4ece0;font-size:13px;font-weight:750}.mode-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .mode-option{position:relative;display:grid;align-content:center;justify-items:start;gap:8px;min-height:104px;padding:13px;border:1px solid #364438;border-radius:12px;background:linear-gradient(145deg,#111a13,#0b110d);cursor:pointer;transition:transform .24s,border-color .24s,background .24s,box-shadow .24s}.mode-option:hover{transform:translateY(-3px);border-color:#bdf45170}.mode-option:focus-within{outline:2px solid var(--lime);outline-offset:2px}.mode-option:has(input:checked){border-color:var(--lime);background:linear-gradient(145deg,#19251a,#101811);box-shadow:0 0 0 1px #bdf45124,0 10px 26px #9fe64110}.mode-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.mode-option-icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid #bdf45136;border-radius:9px;color:var(--lime);background:#bdf4510c;transition:transform .24s,box-shadow .24s}.mode-option:has(input:checked) .mode-option-icon{transform:scale(1.08);box-shadow:0 0 18px #bdf45135}.mode-option-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mode-option-copy{display:grid;gap:2px}.mode-option-copy strong{font-size:12px}.mode-option-copy small{color:#aab7a8;font-size:10px}
+    .actions{display:grid;gap:9px}.submit{position:relative;overflow:hidden}.submit:after{content:"";position:absolute;inset:-60% auto -60% -35%;width:28%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-22deg);transition:left .55s}.submit:hover:after{left:120%}.submit:active{transform:translateY(1px) scale(.99)}.copy-address{min-height:42px;border:1px solid #d9f5d326;border-radius:10px;background:#ffffff04;color:#dce8d7;font-size:12px;font-weight:720;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}.copy-address:hover{transform:translateY(-2px);border-color:#bdf45165;background:#bdf4510c}
+    .gem-mark{width:64px;height:auto;margin:23px 0 0;object-fit:contain;animation:gemBob 5s ease-in-out infinite}.footer{margin-top:0}
+    @keyframes introRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes livePulse{0%,100%{box-shadow:0 0 8px var(--lime)}50%{box-shadow:0 0 20px var(--lime)}}@keyframes gemBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @media(max-width:760px){.mode-options{grid-template-columns:1fr}.mode-option{min-height:76px;grid-template-columns:34px 1fr;align-items:center}.mode-option-copy strong{font-size:13px}.mode-option-copy small{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){.brand-mark,.event-chip i,.gem-mark{animation:none;transition:none}.intro{animation:none}.form-panel,.mode-option,.submit,.copy-address{transition:none}}
   </style>
 </head>
 <body>
-  <header class="wrap"><a class="brand" href="../"><span class="brand-mark">✦</span><span>AXIS STARS</span></a><a class="back" href="../">← На страницу события</a></header>
+  <header class="wrap"><a class="brand" href="../" aria-label="Axis Stars — на страницу события"><span class="brand-mark">✦</span><span class="brand-name">AXIS <span>STARS</span></span></a><a class="back" href="../">← На страницу события</a></header>
   <main>
     <div class="layout">
-      <section class="intro"><div class="eyebrow">Axis Stars · регистрация</div><h1>Заявка<br><span>на турнир.</span></h1><p>Выбери игровой формат и заполни короткую заявку. Пароль и доступ к игровому аккаунту не нужны.</p><div class="event-chip"><i></i>19 января · 14:00 · Аксис Центр</div></section>
+      <section class="intro"><div class="eyebrow">Axis Stars · регистрация</div><h1>Заявка<br><span>на турнир.</span></h1><p>Выбери игровой формат и заполни короткую заявку. Пароль и доступ к игровому аккаунту не нужны.</p><div class="event-chip"><i></i>19 января · 14:00 · Аксис Центр</div><img class="gem-mark" src="../assets/brawl-stars-gem.png" alt=""></section>
       <section class="form-panel"><h2>Данные игрока</h2><p>Заявка откроется как письмо организатору.</p>
         <form id="registrationForm">
           <div class="fields">
             <div class="field"><label for="playerName">Имя игрока</label><input id="playerName" name="playerName" autocomplete="name" minlength="2" maxlength="60" required placeholder="Как к тебе обращаться"></div>
             <div class="field"><label for="playerTag">Тег Brawl Stars</label><input id="playerTag" name="playerTag" maxlength="24" required placeholder="#ABC123"></div>
-            <div class="field"><label for="mode">Формат</label><select id="mode" name="mode" required><option value="solo">Соло</option><option value="trio">Трио</option><option value="squad">Своя команда</option></select></div>
+            <div class="field"><label for="playerEmail">Твоя почта</label><input id="playerEmail" name="playerEmail" type="email" autocomplete="email" maxlength="120" required placeholder="name@example.com"></div>
+            <fieldset class="mode-field"><legend>Выбери формат</legend><div class="mode-options">
+              <label class="mode-option"><input type="radio" name="mode" value="solo" required><span class="mode-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.5-3.4 3.1-5.5 7-5.5s6.5 2.1 7 5.5"></path></svg></span><span class="mode-option-copy"><strong>Соло</strong><small>Один игрок</small></span></label>
+              <label class="mode-option"><input type="radio" name="mode" value="trio"><span class="mode-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"></circle><circle cx="5.5" cy="9" r="2.2"></circle><circle cx="18.5" cy="9" r="2.2"></circle><path d="M6 19c.4-3 2.4-4.8 6-4.8s5.6 1.8 6 4.8M1.5 18c.2-2.2 1.5-3.6 3.8-3.8M22.5 18c-.2-2.2-1.5-3.6-3.8-3.8"></path></svg></span><span class="mode-option-copy"><strong>Трио</strong><small>Трое в команде</small></span></label>
+              <label class="mode-option"><input type="radio" name="mode" value="squad"><span class="mode-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V5.5L12 3l8 2.5V20l-8-2.5L4 20Z"></path><path d="M12 3v14.5M8 8h.01M16 9h.01M12 12h.01"></path></svg></span><span class="mode-option-copy"><strong>Своя команда</strong><small>Собери состав</small></span></label>
+            </div></fieldset>
             <div class="field conditional" id="teamField"><label for="teamName">Название команды (если есть)</label><input id="teamName" name="teamName" maxlength="60" placeholder="Название состава"></div>
           </div>
-          <p class="notice"><strong>Сайт не сохраняет данные.</strong> Нажатие кнопки откроет почтовое приложение с черновиком для <strong>sasahuyka@gmail.com</strong>. Проверь письмо и отправь его вручную.</p>
-          <button class="submit" type="submit">Открыть письмо организатору <span aria-hidden="true">→</span></button>
+          <p class="notice"><strong>Сайт не сохраняет данные.</strong> Имя, игровой тег, твоя почта и формат попадут в черновик для <strong>sasahuyka@gmail.com</strong>. Проверь письмо и отправь его вручную.</p>
+          <div class="actions"><button class="submit" type="submit">Открыть письмо организатору <span aria-hidden="true">→</span></button><button class="copy-address" id="copyAddress" type="button">Скопировать почту организатора</button></div>
           <p class="status" id="formStatus" aria-live="polite"></p>
         </form>
       </section>
@@ -48,14 +66,15 @@
   <footer class="wrap footer">Фан-страница Axis Stars. Материал неофициальный и не одобрен Supercell. <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noreferrer">Правила Fan Content</a>.</footer>
   <script>
     const form=document.getElementById('registrationForm');
-    const mode=document.getElementById('mode');
+    const modeInputs=[...document.querySelectorAll('input[name="mode"]')];
     const teamField=document.getElementById('teamField');
     const teamName=document.getElementById('teamName');
     const modeFromUrl=new URLSearchParams(location.search).get('mode');
-    if(['solo','trio','squad'].includes(modeFromUrl)) mode.value=modeFromUrl;
-    function updateTeamField(){const show=mode.value!=='solo';teamField.classList.toggle('show',show);teamName.required=show&&mode.value==='squad'}
-    mode.addEventListener('change',updateTeamField);updateTeamField();
-    form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const names={solo:'Соло',trio:'Трио',squad:'Своя команда'};const body=['Новая заявка — Axis Stars','Имя: '+data.get('playerName'),'Тег Brawl Stars: '+data.get('playerTag'),'Формат: '+names[data.get('mode')],data.get('teamName')?'Команда: '+data.get('teamName'):null].filter(Boolean).join('\n');document.getElementById('formStatus').textContent='Открываю почтовое приложение. Отправь письмо вручную, чтобы заявка пришла организатору.';location.href='mailto:sasahuyka@gmail.com?subject='+encodeURIComponent('Заявка на турнир Axis Stars')+'&body='+encodeURIComponent(body)});
+    if(['solo','trio','squad'].includes(modeFromUrl)){const preselected=modeInputs.find(input=>input.value===modeFromUrl);if(preselected)preselected.checked=true}
+    function updateTeamField(){const selected=form.querySelector('input[name="mode"]:checked')?.value||'';const show=selected!==''&&selected!=='solo';teamField.classList.toggle('show',show);teamName.required=selected==='squad';const names={solo:'Соло',trio:'Трио',squad:'Своя команда'};if(selected)document.getElementById('formStatus').textContent='Выбран режим: '+names[selected]+'.'}
+    modeInputs.forEach(input=>input.addEventListener('change',updateTeamField));updateTeamField();
+    form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const names={solo:'Соло',trio:'Трио',squad:'Своя команда'};const body=['Новая заявка — Axis Stars','Имя: '+data.get('playerName'),'Тег Brawl Stars: '+data.get('playerTag'),'Почта игрока: '+data.get('playerEmail'),'Формат: '+names[data.get('mode')],data.get('teamName')?'Команда: '+data.get('teamName'):null].filter(Boolean).join('\n');document.getElementById('formStatus').textContent='Открываю почтовое приложение. Проверь письмо и отправь его вручную.';location.href='mailto:sasahuyka@gmail.com?subject='+encodeURIComponent('Заявка на турнир Axis Stars')+'&body='+encodeURIComponent(body)});
+    document.getElementById('copyAddress').addEventListener('click',async()=>{const status=document.getElementById('formStatus');try{await navigator.clipboard.writeText('sasahuyka@gmail.com');status.textContent='Почта организатора скопирована.'}catch{status.textContent='Почта организатора: sasahuyka@gmail.com'}});
   </script>
 </body>
 </html>
