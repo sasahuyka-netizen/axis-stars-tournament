@@ -111,6 +111,21 @@
     @keyframes modeDrift{from{background-position:0% 50%}to{background-position:100% 50%}}
     @keyframes cardSheen{from{background-position:0% 50%}to{background-position:100% 50%}}
     @media(prefers-reduced-motion:reduce){body,.hero,.hero:before,.mode-section:before,.event-card:after{animation:none}}
+
+    /* Floating arena panel over a deeper ambient backdrop */
+    body{background-color:#080d09;background-image:radial-gradient(ellipse 62% 50% at 18% 0%,#bdf45117,transparent 75%),radial-gradient(ellipse 68% 70% at 86% 78%,#35875b20,transparent 72%),linear-gradient(145deg,#080d09,#0a120d 55%,#060a07);background-attachment:fixed}
+    main#top{position:relative;isolation:isolate;width:min(1320px,calc(100% - 40px));margin:24px auto 0;overflow:hidden;border:1px solid #c8f45119;border-radius:30px;background:linear-gradient(155deg,#111a13bd,#090e0bf2 44%,#0e1711c9);box-shadow:0 65px 150px #000b,0 0 100px #bdf4510b,0 1px 0 #e6ffd914 inset}
+    main#top:before{content:"";position:absolute;z-index:0;top:-18%;left:50%;width:min(1050px,110%);height:560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#bdf45112 0%,#8bd83e08 35%,transparent 72%);filter:blur(10px);pointer-events:none;animation:panelGlow 16s ease-in-out infinite alternate}
+    main#top>*{position:relative;z-index:1}
+    .mode-section{background:transparent}
+    .mode-section:before{opacity:.55}
+    .mode-choice{border-color:#d9f5d318;background:transparent;box-shadow:none}
+    .mode-choice:before{filter:blur(8px);opacity:.22}
+    .mode-choice[aria-pressed="true"]{border-color:var(--mode);background:transparent;box-shadow:0 0 0 1px color-mix(in srgb,var(--mode) 35%,transparent),0 12px 42px color-mix(in srgb,var(--mode) 16%,transparent)}
+    .mode-choice[aria-pressed="true"]:before,.mode-choice:hover:before{opacity:.78}
+    @keyframes panelGlow{from{translate:-1% -7px;scale:.96 1}to{translate:1% 12px;scale:1.04 1.05}}
+    @media(max-width:640px){main#top{width:calc(100% - 14px);margin-top:10px;border-radius:22px}.mode-choice{border-color:transparent}.mode-choice[aria-pressed="true"]{border-color:var(--mode)}}
+    @media(prefers-reduced-motion:reduce){main#top:before{animation:none}}
   </style>
 </head>
 <body>
@@ -124,7 +139,7 @@
   <main id="top">
     <section class="hero" id="tournament"><div class="wrap hero-grid">
       <div><div class="eyebrow">Brawl Stars · турнирное сообщество</div><h1>Врывайся<br><span>в бой.</span></h1><p class="hero-copy">Соло или своей командой — выбирай формат и выходи на арену Axis Stars.</p><div class="hero-actions"><a class="btn btn-primary" href="#register">Выбрать формат <span>→</span></a><a class="btn btn-secondary" href="#formats">Дата турнира <span>↓</span></a></div><div class="hero-points"><span><i></i> Соло-режим</span><span><i></i> Поиск команды</span><span><i></i> Свой состав</span></div></div>
-      <div class="hero-visual"><div class="card-float"><article class="event-card" id="tiltCard"><div class="card-grid"></div><div class="card-ring"></div><div class="card-head"><span class="card-label">AXIS STARS / 001</span><span class="live-pill"><i></i> Турнир · 19.01</span></div><div class="card-wordmark">AXIS<span>STARS</span></div><img class="gem-art" src="./brawl-stars-gem.png" alt="Гем из Brawl Stars"><div class="card-caption">СТАРТ ТУРНИРА<strong id="cardEventStart">19 января · 14:00</strong></div><div class="card-bottom"><span><strong>МЕСТО</strong><br>Аксис Центр</span><span><strong>АДРЕС</strong><br>Островского, 2</span><span class="card-index" id="eventDateIndex">19 / 01</span></div></article></div></div>
+      <div class="hero-visual"><div class="card-float"><article class="event-card" id="tiltCard"><div class="card-grid"></div><div class="card-ring"></div><div class="card-head"><span class="card-label">AXIS STARS / 001</span><span class="live-pill"><i></i> Турнир · 19.01</span></div><div class="card-wordmark">AXIS<span>STARS</span></div><img class="gem-art" src="./assets/brawl-stars-gem.png" alt="Гем из Brawl Stars"><div class="card-caption">СТАРТ ТУРНИРА<strong id="cardEventStart">19 января · 14:00</strong></div><div class="card-bottom"><span><strong>МЕСТО</strong><br>Аксис Центр</span><span><strong>АДРЕС</strong><br>Островского, 2</span><span class="card-index" id="eventDateIndex">19 / 01</span></div></article></div></div>
     </div></section>
 
     <section class="event-details wrap" aria-label="Дата и место турнира"><article class="event-detail reveal"><span class="detail-icon">◷</span><div><small>ДАТА И ВРЕМЯ</small><strong id="eventDateLong">19 января 2027 · 14:00</strong></div></article><article class="event-detail reveal"><span class="detail-icon">⌖</span><div><small>МЕСТО ВСТРЕЧИ</small><strong>Аксис Центр</strong><span>Островского, 2</span></div></article><article class="event-detail countdown-card reveal"><span class="detail-icon">✦</span><div><small>ДО СТАРТА</small><div class="countdown"><span><b id="countDays">--</b><small>дней</small></span><i>:</i><span><b id="countHours">--</b><small>часов</small></span><i>:</i><span><b id="countMinutes">--</b><small>минут</small></span></div></div></article><article class="event-detail reveal"><span class="detail-icon">₤</span><div><small>СТОИМОСТЬ ВХОДА</small><strong id="entryFeeText">Бесплатно</strong></div></article></section>
