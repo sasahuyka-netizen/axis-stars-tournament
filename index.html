@@ -96,6 +96,21 @@
     .mode-selection-status{min-height:24px;margin:16px 0 0;color:#aeb9ab;font-size:14px}
     @media(max-width:760px){.mode-grid{grid-template-columns:1fr;gap:10px}.mode-choice{min-height:108px;padding:16px 18px}.mode-candy{flex-basis:64px;width:64px}.mode-copy strong{font-size:20px}}
     @media(prefers-reduced-motion:reduce){.mode-choice,.candy-body{transition:none}.mode-choice[aria-pressed="true"] .candy-body{animation:none}}
+  
+    /* Slow ambient motion across the arena backgrounds */
+    body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 18%,#bdf45112,transparent 34%),radial-gradient(ellipse at 88% 62%,#74bf3c0c,transparent 35%);background-size:180% 180%;animation:ambientDrift 24s ease-in-out infinite alternate}
+    .hero{background-size:180% 180%;animation:heroDrift 19s ease-in-out infinite alternate}
+    .hero:before{transform-origin:center;animation:arenaOrbit 46s linear infinite}
+    .mode-section{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#0a100c00,#bdf45105 52%,#0a100c00)}
+    .mode-section:before{content:"";position:absolute;z-index:0;inset:-35% -12%;background:radial-gradient(ellipse at 18% 46%,#bdf4510d,transparent 35%),radial-gradient(ellipse at 78% 56%,#8bd83e0b,transparent 37%);background-size:160% 160%;animation:modeDrift 21s ease-in-out infinite alternate;pointer-events:none}
+    .mode-section>.wrap{position:relative;z-index:1}
+    .event-card:after{background-size:230% 230%;animation:cardSheen 14s ease-in-out infinite alternate}
+    @keyframes ambientDrift{from{background-position:0% 0%,100% 100%}to{background-position:55% 45%,30% 60%}}
+    @keyframes heroDrift{from{background-position:10% 40%}to{background-position:90% 60%}}
+    @keyframes arenaOrbit{to{transform:rotate(360deg)}}
+    @keyframes modeDrift{from{background-position:0% 50%}to{background-position:100% 50%}}
+    @keyframes cardSheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+    @media(prefers-reduced-motion:reduce){body,.hero,.hero:before,.mode-section:before,.event-card:after{animation:none}}
   </style>
 </head>
 <body>
