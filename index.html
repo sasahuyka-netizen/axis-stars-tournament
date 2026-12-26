@@ -77,17 +77,17 @@
   
     /* Clean mode picker */
     .mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .mode-choice{--mode:#bdf451;position:relative;display:flex;align-items:center;gap:17px;min-height:136px;padding:22px 20px;border:1px solid transparent;border-radius:16px;color:var(--text);text-align:left;background:transparent;cursor:pointer;transition:transform .28s,border-color .28s,box-shadow .28s}
-    .mode-choice:hover,.mode-choice:focus-visible{transform:translateY(-3px);border-color:#bdf45155;outline:none}
-    .mode-choice[aria-pressed="true"]{border-color:var(--mode);box-shadow:0 12px 38px #bdf45116,0 0 0 1px #bdf45120}
-    .mode-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid #bdf45144;border-radius:13px;color:var(--mode);background:#bdf45108}
+    .mode-choice{--mode:#bdf451;position:relative;display:flex;align-items:center;gap:17px;min-height:146px;padding:24px 20px;border:1px solid #d9f5d32b;border-radius:16px;color:var(--text);text-align:left;background:linear-gradient(145deg,#17221a,#101611);cursor:pointer;transition:transform .28s,border-color .28s,box-shadow .28s,background .28s}
+    .mode-choice:hover,.mode-choice:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mode) 62%,transparent);outline:none}
+    .mode-choice[aria-pressed="true"]{border-color:var(--mode);box-shadow:0 0 0 1px color-mix(in srgb,var(--mode) 35%,transparent),0 0 34px color-mix(in srgb,var(--mode) 24%,transparent);background:linear-gradient(145deg,#19241a,#111713)}
+    .mode-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--mode) 54%,transparent);border-radius:13px;color:var(--mode);background:color-mix(in srgb,var(--mode) 10%,transparent)}
     .mode-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    .mode-choice[aria-pressed="true"] .mode-icon{background:#bdf45116;box-shadow:0 0 24px #bdf45120}
-    .mode-solo{--mode:#c5ff70}.mode-trio{--mode:#8fe7a0}.mode-squad{--mode:#bdf451}
+    .mode-choice[aria-pressed="true"] .mode-icon{background:color-mix(in srgb,var(--mode) 18%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--mode) 28%,transparent)}
+    .mode-solo{--mode:#ff6877}.mode-trio{--mode:#66c6ff}.mode-squad{--mode:#bdf451}
     .mode-copy{display:grid;gap:5px;min-width:0}.mode-copy strong{font-size:20px;letter-spacing:-.035em}.mode-copy small{font-size:13px;color:#acb9a9}
     .mode-cue{position:absolute;right:14px;top:13px;color:var(--mode);font:11px ui-monospace,monospace;letter-spacing:.08em;opacity:.72}
     .mode-selection-status{min-height:24px;margin:16px 0 0;color:#aeb9ab;font-size:14px}
-    @media(max-width:760px){.mode-grid{grid-template-columns:1fr;gap:7px}.mode-choice{min-height:92px;padding:14px 16px}.mode-copy strong{font-size:19px}}
+    @media(max-width:760px){.mode-grid{grid-template-columns:1fr;gap:10px}.mode-choice{min-height:102px;padding:16px 18px}.mode-copy strong{font-size:19px}}
   
     /* Slow ambient motion across the arena backgrounds */
     body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 18%,#bdf45112,transparent 34%),radial-gradient(ellipse at 88% 62%,#74bf3c0c,transparent 35%);background-size:180% 180%;animation:ambientDrift 24s ease-in-out infinite alternate}
