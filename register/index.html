@@ -36,7 +36,8 @@
     @keyframes introRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes livePulse{0%,100%{box-shadow:0 0 8px var(--lime)}50%{box-shadow:0 0 20px var(--lime)}}@keyframes gemBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
     @media(max-width:760px){.mode-options{grid-template-columns:1fr}.mode-option{min-height:76px;grid-template-columns:34px 1fr;align-items:center}.mode-option-copy strong{font-size:13px}.mode-option-copy small{font-size:11px}}
     @media(prefers-reduced-motion:reduce){.brand-mark,.event-chip i,.gem-mark{animation:none;transition:none}.intro{animation:none}.form-panel,.mode-option,.submit,.copy-address{transition:none}}
-    .intro h1,.form-panel h2{translate:0 var(--parallax-y,0px);will-change:translate;transition:translate .24s ease-out;text-shadow:0 1px 0 #ffffff12,0 -2px 3px #0009,0 4px 8px #0007}
+    .intro h1,.form-panel h2{translate:0 var(--parallax-y,0px);will-change:translate;transition:translate .24s ease-out;text-shadow:none;-webkit-text-stroke:0 transparent}
+    body *{text-shadow:none;-webkit-text-stroke:0 transparent}
   </style>
 </head>
 <body>
