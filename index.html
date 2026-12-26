@@ -32,6 +32,45 @@
     .format-card:after{content:"✦";right:18px;top:13px;color:#bdf45113;font-size:22px;transform:rotate(0);transition:transform .5s,color .5s}
     .format-card:hover:after{transform:rotate(35deg) scale(1.2);color:#bdf45136}
     @keyframes starHover{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(8deg)}}
+  
+    /* Axis Stars arena refresh */
+    body{font-size:16px;background:radial-gradient(ellipse at 78% 10%,#bdf4510b,transparent 34%),var(--bg)}
+    .nav a,.btn{font-size:15px}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 77% 42%,#9fe63a10,transparent 33%)}
+    .hero:before{content:"";position:absolute;right:-8vw;top:8%;width:min(54vw,700px);aspect-ratio:1;border:1px solid #c6f8690d;border-radius:50%;box-shadow:0 0 0 42px #c6f86904,0 0 0 84px #c6f86903;pointer-events:none}
+    .hero-grid{position:relative;z-index:1;gap:clamp(34px,5vw,76px)}
+    .eyebrow{font-size:12px;letter-spacing:.18em}
+    h1{font-size:clamp(58px,7.15vw,96px);line-height:.94;letter-spacing:-.078em;margin:24px 0}
+    .hero-copy{max-width:470px;font-size:20px;line-height:1.55}
+    .hero-actions{margin-top:30px}
+    .hero-points{font-size:14px;gap:20px}
+    .hero-visual{padding:20px 8px 30px 0}
+    .event-card{min-height:470px;border-radius:26px;background:linear-gradient(145deg,#1a281c 0%,#111b14 54%,#0d1410 100%);box-shadow:0 42px 110px #0009,0 1px 0 #ffffff17 inset,0 0 70px #bdf4510b}
+    .card-label{font-size:12px}
+    .live-pill{font-size:11px;padding:8px 11px}
+    .card-wordmark{font-size:clamp(42px,5vw,64px);margin-top:55px}
+    .card-orbit,.core-orb{display:none}
+    .gem-art{position:absolute;z-index:3;top:125px;right:32px;width:clamp(155px,17vw,215px);height:auto;object-fit:contain;filter:drop-shadow(0 18px 20px #0008) drop-shadow(0 0 22px #9ee64655);transform:translateZ(72px);animation:gemDrift 6s ease-in-out infinite;transition:filter .35s,scale .35s}
+    .event-card:hover .gem-art{filter:drop-shadow(0 22px 26px #0009) drop-shadow(0 0 34px #a9f24888);scale:1.045}
+    @keyframes gemDrift{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -10px;rotate:3deg}}
+    .card-caption{font-size:13px}
+    .card-caption strong{font-size:19px}
+    .card-bottom{font-size:11px}
+    .card-bottom strong{font-size:12px}
+    .section{padding:88px 0}
+    .kicker{font-size:12px}
+    .section h2{font-size:clamp(40px,5vw,62px)}
+    .format-card{padding:28px;min-height:235px}
+    .format-card h3{font-size:25px}
+    .format-card p{font-size:16px;line-height:1.55}
+    .register-intro>p{font-size:18px;line-height:1.5}
+    .steps{display:none}
+    .form-title h3{font-size:22px}
+    .privacy-note{font-size:15px;line-height:1.55}
+    .rule p{font-size:16px;line-height:1.55}
+    @media(max-width:900px){.hero-grid{gap:26px}.gem-art{width:clamp(145px,25vw,190px);right:18px;top:135px}.event-card{min-height:435px}.card-wordmark{font-size:clamp(38px,7vw,56px)}}
+    @media(max-width:640px){.hero:before{width:95vw;right:-45vw;top:19%}.hero-grid{gap:34px}h1{font-size:clamp(52px,13vw,72px)}.hero-copy{font-size:18px}.hero-points{font-size:13px;gap:14px}.hero-visual{padding:0}.event-card{min-height:410px;padding:22px;border-radius:22px}.gem-art{width:150px;top:130px;right:12px}.card-wordmark{font-size:48px;margin-top:55px}.card-caption{left:22px;bottom:76px}.card-bottom{left:22px;right:22px;gap:9px;font-size:10px}.section{padding:68px 0}.section h2{font-size:clamp(38px,10vw,50px)}.format-card{min-height:0}.form-title h3{font-size:19px}}
+    @media(prefers-reduced-motion:reduce){.gem-art{animation:none}.card-float{animation:none}}
   </style>
 </head>
 <body>
@@ -44,17 +83,17 @@
 
   <main id="top">
     <section class="hero" id="tournament"><div class="wrap hero-grid">
-      <div><div class="eyebrow">Brawl Stars · турнирное сообщество</div><h1>Твой матч.<br><span>Твоя команда.</span></h1><p class="hero-copy">Играй один, найди команду или заяви свой состав. Выбери формат участия и готовься к турниру.</p><div class="hero-actions"><a class="btn btn-primary" href="#register">Посмотреть форматы <span>→</span></a><a class="btn btn-secondary" href="#formats">Как участвовать <span>↓</span></a></div><div class="hero-points"><span><i></i> Соло-режим</span><span><i></i> Поиск команды</span><span><i></i> Свой состав</span></div></div>
-      <div class="hero-visual"><div class="card-float"><article class="event-card" id="tiltCard"><div class="card-grid"></div><div class="card-ring"></div><div class="card-head"><span class="card-label">AXIS STARS / 001</span><span class="live-pill"><i></i> Регистрация открыта</span></div><div class="card-wordmark">AXIS<span>STARS</span></div><div class="card-orbit"></div><div class="core-orb"><span class="orb-star">✦</span></div><div class="card-caption">СТАРТ ТУРНИРА<strong id="cardEventStart">19 января · 14:00</strong></div><div class="card-bottom"><span><strong>МЕСТО</strong><br>Аксис Центр</span><span><strong>АДРЕС</strong><br>Островского, 2</span><span class="card-index" id="eventDateIndex">19 / 01</span></div></article></div></div>
+      <div><div class="eyebrow">Brawl Stars · турнирное сообщество</div><h1>Врывайся в бой.<br><span>Играй за победу.</span></h1><p class="hero-copy">Соло или своей командой — выбирай формат и выходи на арену Axis Stars.</p><div class="hero-actions"><a class="btn btn-primary" href="#register">Выбрать формат <span>→</span></a><a class="btn btn-secondary" href="#formats">Дата турнира <span>↓</span></a></div><div class="hero-points"><span><i></i> Соло-режим</span><span><i></i> Поиск команды</span><span><i></i> Свой состав</span></div></div>
+      <div class="hero-visual"><div class="card-float"><article class="event-card" id="tiltCard"><div class="card-grid"></div><div class="card-ring"></div><div class="card-head"><span class="card-label">AXIS STARS / 001</span><span class="live-pill"><i></i> Турнир · 19.01</span></div><div class="card-wordmark">AXIS<span>STARS</span></div><img class="gem-art" src="./assets/brawl-stars-gem.png" alt="Гем из Brawl Stars"><div class="card-caption">СТАРТ ТУРНИРА<strong id="cardEventStart">19 января · 14:00</strong></div><div class="card-bottom"><span><strong>МЕСТО</strong><br>Аксис Центр</span><span><strong>АДРЕС</strong><br>Островского, 2</span><span class="card-index" id="eventDateIndex">19 / 01</span></div></article></div></div>
     </div></section>
 
     <section class="event-details wrap" aria-label="Дата и место турнира"><article class="event-detail reveal"><span class="detail-icon">◷</span><div><small>ДАТА И ВРЕМЯ</small><strong id="eventDateLong">19 января 2027 · 14:00</strong></div></article><article class="event-detail reveal"><span class="detail-icon">⌖</span><div><small>МЕСТО ВСТРЕЧИ</small><strong>Аксис Центр</strong><span>Островского, 2</span></div></article><article class="event-detail countdown-card reveal"><span class="detail-icon">✦</span><div><small>ДО СТАРТА</small><div class="countdown"><span><b id="countDays">--</b><small>дней</small></span><i>:</i><span><b id="countHours">--</b><small>часов</small></span><i>:</i><span><b id="countMinutes">--</b><small>минут</small></span></div></div></article><article class="event-detail reveal"><span class="detail-icon">₤</span><div><small>СТОИМОСТЬ ВХОДА</small><strong id="entryFeeText">Бесплатно</strong></div></article></section>
 
-    <section class="section" id="formats"><div class="wrap"><div class="section-heading reveal"><div><div class="kicker">Формат участия</div><h2>Твой выбор —<br>как тебе удобно</h2></div><p>Выбери соло-режим, найди команду или заяви свой состав.</p></div><div class="format-grid"><article class="format-card reveal"><span class="format-number">01 / SOLO</span><h3>Ищу команду</h3><p>Ты регистрируешься один, а организаторы смогут добавить тебя к другим игрокам.</p></article><article class="format-card reveal"><span class="format-number">02 / SOLO MODE</span><h3>Играю соло</h3><p>Выбирай этот вариант, если хочешь участвовать самостоятельно.</p></article><article class="format-card reveal"><span class="format-number">03 / SQUAD</span><h3>Своя команда</h3><p>Укажи название состава и ники двух напарников вместе со своей заявкой.</p></article></div></div></section>
+    <section class="section" id="formats"><div class="wrap"><div class="section-heading reveal"><div><div class="kicker">Формат</div><h2>Как играешь?</h2></div></div><div class="format-grid"><article class="format-card reveal"><span class="format-number">01 / SOLO</span><h3>Ищу команду</h3><p>Один игрок — команда найдётся на турнире.</p></article><article class="format-card reveal"><span class="format-number">02 / SOLO MODE</span><h3>Играю соло</h3><p>Участвуй один.</p></article><article class="format-card reveal"><span class="format-number">03 / SQUAD</span><h3>Своя команда</h3><p>Выходите своим составом.</p></article></div></div></section>
 
-    <section class="section register-section" id="register"><div class="wrap register-layout"><aside class="register-intro reveal"><div class="kicker">Участие</div><h2>Скоро<br>на арене</h2><p>Сейчас опубликована демонстрационная страница турнира. Регистрация участников откроется позже.</p><div class="steps"><div class="step"><b>01</b><span>Выбери удобный формат</span></div><div class="step"><b>02</b><span>Собери команду</span></div><div class="step"><b>03</b><span>Следи за новостями</span></div></div></aside><article class="form-card reveal"><div class="form-title"><div><h3>Регистрация скоро откроется</h3><p>Пока это только показная версия сайта</p></div><span class="demo-pill">ДЕМО</span></div><div class="privacy-note"><strong>Заявки пока не принимаются.</strong> На этой странице нет формы, которая собирает или отправляет личные данные.</div></article></div></section>
+    <section class="section register-section" id="register"><div class="wrap register-layout"><aside class="register-intro reveal"><div class="kicker">Участие</div><h2>Скоро<br>на арене</h2><p>Регистрация скоро откроется.</p></aside><article class="form-card reveal"><div class="form-title"><div><h3>Заявки скоро откроются</h3></div><span class="demo-pill">ДЕМО</span></div><div class="privacy-note"><strong>Регистрация пока закрыта.</strong> Заявки здесь не отправляются.</div></article></div></section>
 
-    <section class="section" id="rules"><div class="wrap"><div class="section-heading reveal"><div><div class="kicker">Перед стартом</div><h2>Коротко об условиях</h2></div><p>Пара простых вещей, чтобы турнир прошёл комфортно для всех.</p></div><div class="rules"><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Играй честно.</strong> Уважай участников и правила матчей.</p></div><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Береги аккаунт.</strong> Пароль и коды входа для заявки не нужны.</p></div><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Будь на связи.</strong> Следи за расписанием и сообщениями организатора.</p></div><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Играй своим составом.</strong> Укажи актуальные игровые ники в заявке.</p></div></div></div></section>
+    <section class="section" id="rules"><div class="wrap"><div class="section-heading reveal"><div><div class="kicker">Перед стартом</div><h2>Правила арены</h2></div></div><div class="rules"><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Играй честно.</strong> Уважай соперников.</p></div><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Береги аккаунт.</strong> Никому не отправляй пароль.</p></div><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Будь на связи.</strong> Проверяй расписание.</p></div><div class="rule reveal"><span class="rule-mark">✓</span><p><strong>Играй своим составом.</strong> Укажи верные ники.</p></div></div></div></section>
   </main>
   <footer class="footer"><div class="wrap footer-row"><div class="footer-brand"><span class="brand-mark">✦</span> AXIS STARS</div><div class="footer-note"><strong>Демонстрационная страница турнира.</strong> Регистрация пока не открыта.</div><a class="back-top" href="#top">Наверх ↑</a></div></footer>
 
